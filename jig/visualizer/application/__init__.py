@@ -14,7 +14,6 @@ class ModuleDependencyVisualizer:
         result = []
         for dep in self.dependencies:
             path1 = str(dep.src.path_in_depth(depth))
-            path2 = str(dep.dest.path_in_depth(depth))
 
             # 自己参照は依存関係分析的には意味ないので除く
             if path1 == path2:
@@ -39,17 +38,7 @@ class ModuleDependencyVisualizer:
             shape=ellipse
           ];
         """
-
-        # 重複削除とソート
-        edges = sorted(list(set(result)))
         edge_text = "\n".join(edges)
-
-        graph_text = [
-            "digraph {",
-            textwrap.indent(textwrap.dedent(setting_text), "  "),
-            textwrap.indent(edge_text, "  "),
-            "}",
-        ]
 
         return "\n".join(graph_text)
 
